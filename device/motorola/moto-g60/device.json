@@ -1,0 +1,17 @@
+{
+  "manufacturer": "Motorola",
+  "marketing_name": "Moto G60",
+  "model": "XT2135-2",
+  "community_codename": "hanoip",
+  "soc": "Qualcomm Snapdragon 732G",
+  "soc_platform": "SM7150-AC",
+  "architecture": "arm64",
+  "gpu": "Qualcomm Adreno 618",
+  "android_baseline_reported": "Android 12",
+  "status": "research-target",
+  "verified_on_hardware": false,
+  "notes": [
+    "Values are project target notes and must be confirmed against the exact handset.",
+    "This profile does not establish UEFI, XNU, or iOS compatibility."
+  ]
+}
