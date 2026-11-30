@@ -14,6 +14,9 @@ The repository name contains “opencore” as the project name chosen by its ow
 - `lacika doctor` — check Python, ADB, and Fastboot availability.
 - `lacika device detect` — list ADB-connected Android devices.
 - `lacika device info` — read basic Android properties from one connected device.
+- `lacika bootenv inspect` — collect selected Android boot properties through ADB.
+- `lacika bootenv fastboot` — read selected Fastboot variables after you manually enter Fastboot mode.
+- `lacika bootenv image <path>` — identify basic Android boot/vendor_boot image header information and SHA-256.
 - `lacika icode generate` — generate a nine-digit Lacika-iCode identifier (not a key or security credential).
 - `lacika boot menu` — display the proposed menu as a text preview only.
 
