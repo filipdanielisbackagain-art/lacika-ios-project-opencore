@@ -12,6 +12,33 @@
   "verified_on_hardware": false,
   "notes": [
     "Values are project target notes and must be confirmed against the exact handset.",
-    "This profile does not establish UEFI, XNU, or iOS compatibility."
-  ]
+    "This profile does not establish UEFI, XNU, or iOS compatibility.",
+    "verified_on_hardware remains false because the project has not independently rerun or corroborated the supplied ADB capture; see adb_observations for the owner-reported values."
+  ],
+  "adb_observations": {
+    "evidence_source": "Owner-provided results from read-only ADB queries; not independently re-run by this project.",
+    "capture_timestamp": "unknown",
+    "device_codename": "hanoip",
+    "vendor_device_codename": "hanoip",
+    "hardware": "qcom",
+    "boot_hardware": "qcom",
+    "board_platform": "sm6150",
+    "soc_model_reported": "SM7150",
+    "soc_manufacturer_reported": "QTI",
+    "bootloader_version": "MBM-3.0-hanoip_retail-9522caba9cf-231027",
+    "boot_device": "1d84000.ufshc",
+    "verified_boot_state": "green",
+    "ro_boot_flash_locked": "1",
+    "android_version": "12",
+    "android_sdk": "31",
+    "boot_slot_suffix": "unknown (no visible value)",
+    "exact_model_property": "unknown (not included in supplied results)",
+    "notes": [
+      "The existing soc and soc_platform fields are project-recorded product claims, not values from this ADB result set.",
+      "The reported board platform sm6150, SoC model SM7150, and project SoC platform SM7150-AC are distinct and unreconciled.",
+      "The corrected ro.build.version.sdk query returned 31; an earlier command with an extra _b returned no result.",
+      "The /proc/cpuinfo attempt failed with a shell syntax error and provides no hardware evidence.",
+      "green is the device-reported Verified Boot state; ro.boot.flash.locked=1 means Android reports the bootloader as locked."
+    ]
+  }
 }
