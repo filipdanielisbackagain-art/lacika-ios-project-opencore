@@ -10,17 +10,18 @@ The repository name contains “opencore” as the project name chosen by its ow
 
 ## Current working features
 
-- `lacika help` — list implemented commands.
-- `lacika doctor` — check Python, ADB, and Fastboot availability.
-- `lacika device detect` — list ADB-connected Android devices.
-- `lacika device info` — read basic Android properties from one connected device.
-- `lacika bootenv inspect` — collect selected Android boot properties through ADB.
-- `lacika bootenv fastboot` — read selected Fastboot variables after you manually enter Fastboot mode.
-- `lacika bootenv image <path>` — identify basic Android boot/vendor_boot image header information and SHA-256.
-- `lacika icode generate` — generate a nine-digit Lacika-iCode identifier (not a key or security credential).
-- `lacika boot menu` — display the proposed menu as a text preview only.
+- lacika help, version, and doctor — command help, version, and host tool checks.
+- lacika device detect and device info — read-only queries for an already-connected authorized ADB device.
+- lacika bootenv inspect and bootenv fastboot — selected read-only Android properties / Fastboot getvar values; neither reboots the phone.
+- lacika bootimg inspect IMAGE — structural inspection and SHA-256 for Android boot header versions 0–4 and vendor_boot v3/v4.
+- lacika bootimg build — packages explicit local inputs through AOSP mkbootimg, reopens and hashes the result, and writes a report. Packaging does not establish bootability.
+- lacika uefi doctor and uefi inspect — host dependency checks and local PE/COFF inspection. uefi build is explicitly unavailable because no verified Moto G60 platform port exists.
+- lacika efi build — places a supplied AARCH64 EFI app in the standard removable-media directory; it does not compile firmware.
+- lacika efi inspect — inspect PE/COFF EFI files.
+- lacika boot preflight — report blockers without contacting a device; boot menu is a terminal preview; boot stock is not implemented and never reboots.
+- lacika icode generate — generate a nine-digit identifier (not a key or security credential).
 
-The Windows launcher is `cmd\lacika.bat`. Python 3.10+ is required. Android device inspection requires Android Platform Tools and USB debugging.
+The Windows launcher is cmd\\lacika.bat. Python 3.10+ is required. See [Windows CMD usage](docs/WINDOWS-CMD-GUIDE.md) and [UEFI research](docs/UEFI-RESEARCH.md). Device inspection requires Platform-Tools and a device already in the relevant mode.
 
 ## Proposed future boot menu
 

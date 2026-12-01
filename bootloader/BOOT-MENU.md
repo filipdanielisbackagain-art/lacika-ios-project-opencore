@@ -1,19 +1,18 @@
 # Proposed boot menu
 
-Conceptual layout only:
+Conceptual design only:
 
 ```text
 LACIKA EXPERIMENTAL BOOT MANAGER
 
-> Boot iOS 26
-  Reboot into Original Stock Motorola
+> Boot Darwin/XNU
+  Original Stock Motorola
 
 Research status:
-- Boot iOS 26: unavailable; no compatible XNU/Apple system boot path has been demonstrated for this device.
-- Original Stock Motorola: intended recovery/continuity option; not wired into a boot manager.
+- Darwin/XNU: unavailable; no compatible boot path has been demonstrated.
+- Original Stock Motorola: the current device remains under its existing boot flow; no menu action is implemented.
 
-This is not a screenshot or executable boot menu. The current CLI command
-`lacika boot menu` prints a terminal preview only.
+The CLI command boot menu prints a terminal preview only. It is not a bootloader screen or executable menu. The boot stock command is NOT IMPLEMENTED and never reboots the phone.
 ```
 
-A future implementation must preserve a tested stock boot path and require explicit confirmation before any boot configuration change. No partition writes are permitted in this prototype.
+No partition writes or boot configuration changes are available in this prototype.

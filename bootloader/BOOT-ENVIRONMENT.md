@@ -1,61 +1,32 @@
 # Lacika Boot Environment research layer
 
-**Status: read-only host-side prototype.** It does not reboot the phone, enter Fastboot, dump partitions, unlock the bootloader, or flash anything.
+The CLI provides read-only host inspection and local image tools. It does not reboot the phone, enter Fastboot, dump partitions, unlock the bootloader, or flash anything.
 
-## Commands
+## Device inspection
 
-```bat
-cmd\lacika.bat bootenv inspect
-cmd\lacika.bat bootenv fastboot
-cmd\lacika.bat bootenv image C:\path\to\boot.img
-```
+- device detect lists connected authorized ADB devices.
+- device info reads selected Android properties from exactly one authorized device.
+- bootenv inspect routes to those same selected read-only properties.
+- bootenv fastboot only reads selected getvar values when a device is already in Fastboot. The tool does not enter Fastboot.
 
-### `bootenv inspect`
+No command issues reboot, flash, erase, format, unlock, lock, set_active, or partition modification.
 
-Reads selected Android properties through ADB:
-- model, manufacturer, product and device identifiers
-- Android release, SDK and build fingerprint
-- bootloader string and reported slot suffix
-- verified-boot state, flash-lock state and vbmeta device state
-- reported SoC model and CPU ABI
+## Android images
 
-These are values exposed by the running Android system. They are useful inventory clues, not independent proof of the bootloader's actual security state.
+bootimg inspect reads a local image, reports SHA-256, and performs a structural header check for Android boot header versions 0–4 and vendor_boot versions 3–4. This does not verify signatures, ramdisk contents, or device compatibility.
 
-### `bootenv fastboot`
+bootimg build calls AOSP mkbootimg. It requires explicit kernel, ramdisk, output, header version, OS metadata, and (for legacy header versions 0–2) explicit page size/base/component offsets. Optional DTB and recovery DTBO inputs require explicit offsets. Existing output paths are rejected; output is reopened and hashed, with a Markdown report. Packaging success does not imply bootability. No Moto G60 page size, offsets, header version, or bootloader acceptance is presumed.
 
-Only works when the user has manually placed the phone in its Fastboot bootloader screen. It reads a small allowlist of `fastboot getvar` values: product, userspace-fastboot indicator, current slot, slot count, lock/security state, bootloader version and selected partition-slot capability flags.
+## UEFI and EFI
 
-The program does **not** issue `reboot`, `flash`, `erase`, `format`, `unlock`, `lock`, `set_active`, or any other state-changing Fastboot command. Some bootloaders do not expose all requested variables.
+uefi doctor checks local build tools. uefi inspect checks PE/COFF EFI applications. uefi build reports NOT IMPLEMENTED because no verified Moto G60 AARCH64 platform port is available. efi build only copies a user-supplied AARCH64 EFI app into the standard EFI/BOOT/BOOTAA64.EFI location. It does not generate an app or firmware.
 
-### `bootenv image <path>`
+OpenDuet is a legacy BIOS/PC route and has no verified fit for this handset. See [UEFI implementation research](../docs/UEFI-RESEARCH.md).
 
-Reads a local image file without modifying it. It reports file size and SHA-256, recognizes Android boot image magic (`ANDROID!`) and vendor_boot magic (`VNDRBOOT`), and displays a limited set of header fields. It is an initial structural inspector, not a complete mkbootimg/unpackbootimg replacement and not a signature verifier.
+## Boot commands
 
-## Android image-format notes
+boot preflight is a static blocker report. boot menu prints text only. boot stock is unavailable and issues no device command. No command boots XNU/Darwin or Android.
 
-Android boot header versions 0–2 use the legacy-style layout; versions 3–4 use the newer layout. Android 12 devices may use boot header version 3 or 4, but that does not prove this Moto G60 uses either. The actual XT2135-2 firmware images must be inspected. Vendor boot is a separate image format with its own header and ramdisk/DTB layout.
+## Device evidence boundary
 
-References:
-- [AOSP: Boot image header](https://source.android.com/docs/core/architecture/bootloader/boot-image-header)
-- [AOSP: Generic boot partition](https://source.android.com/docs/core/architecture/partitions/generic-boot)
-- [AOSP: Vendor boot partitions](https://source.android.com/docs/core/architecture/partitions/vendor-boot-partitions)
-
-## Owner-provided read-only ADB audit
-
-The owner reports ADB results from the Moto G60: `hanoip` for device and vendor device; hardware and boot hardware `qcom`; board platform `sm6150`; SoC model `SM7150`; SoC manufacturer `QTI`; bootloader `MBM-3.0-hanoip_retail-9522caba9cf-231027`; boot device `1d84000.ufshc`; Verified Boot state `green`; `ro.boot.flash.locked=1`; Android 12 / SDK 31. The boot-slot suffix returned no visible value. Capture timestamp, raw transcript, exact model property, build fingerprint, partition data, and Fastboot confirmation were not supplied, and the project did not re-run the audit.
-
-`green` is the Android-reported Verified Boot state. `ro.boot.flash.locked=1` means Android reports a locked bootloader; it is not Fastboot corroboration. The board platform `sm6150`, SoC model `SM7150`, and existing device-profile SoC claim `SM7150-AC` are distinct and unresolved; no explanation is inferred. A malformed SDK attempt with extra `_b` and the `/proc/cpuinfo` shell syntax error are excluded as evidence.
-
-The current `bootenv inspect` CLI reads an allowlist that includes model, Android release/SDK, bootloader string, slot suffix, Verified Boot, flash-lock, VBMeta state, SoC model, and ABI. It does not currently request every observation above (including board platform, hardware, SoC manufacturer, and boot-device value); those have been documented from the owner-supplied results without changing CLI behavior.
-
-This audit does not implement a boot menu, boot an alternative kernel, or establish XNU/Darwin/iOS or driver operation on the phone.
-
-## What we still need to establish for XT2135-2
-
-- exact bootloader version and lock state
-- whether the device uses A/B slots and which slot is active
-- exact partition names and sizes, sourced from authoritative device-specific data
-- boot, vendor_boot, dtbo, vbmeta and recovery image formats from the matching stock firmware
-- verified stock restore package and recovery procedure
-
-Do not infer partition layout from another Motorola or Qualcomm device. Do not treat a boot image from a different model as suitable for this handset.
+The owner-provided Moto G60 ADB values and their limits are recorded in [BOOT-FLOW.md](../docs/BOOT-FLOW.md). No ADB or Fastboot command was run for this toolkit update.

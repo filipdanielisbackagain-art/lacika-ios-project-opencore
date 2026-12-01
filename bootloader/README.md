@@ -1,7 +1,7 @@
 # Bootloader research area
 
-This directory is a design/research area only. There is no bootloader binary, UEFI implementation, XNULoader, or device flashing tool here.
+This directory documents research only. No Moto G60 UEFI firmware or bootloader binary is included. The host CLI has a static preflight and menu preview; neither changes device state.
 
-The first milestone is to document and verify the Moto G60's existing boot chain and a safe route back to the original Motorola software. Any future UEFI work must be built and tested separately before any device installation is considered.
+The UEFI research found no verified AARCH64 Moto G60 board package or boot handoff. See [UEFI research](../docs/UEFI-RESEARCH.md). The user-provided lock observation and unresolved boot-chain facts are not proof that custom firmware can boot.
 
-The proposed two-entry menu is documented in [BOOT-MENU.md](BOOT-MENU.md). Both entries are currently non-functional.
+The stock boot command is deliberately unavailable and never reboots. No flashing or partition-writing tool is included.
